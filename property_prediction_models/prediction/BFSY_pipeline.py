@@ -65,6 +65,10 @@ OUTPUT_DIR = os.environ.get(
 PRETRAINED_MODEL_CANDIDATES = [
     REPO_ROOT / "pretrained_models",
     PROJECT_ROOT / "pretrained_models",
+    PROJECT_ROOT / "ioncast",
+    PROJECT_ROOT / "hf_weights" / "ioncast",
+    PROJECT_ROOT / "hf_weights" / "chgnet",
+    PROJECT_ROOT / "hf_weights" / "prediction",
     BACKEND_DIR / "pretrained_models",
     Path.cwd() / "pretrained_models",
     PROJECT_ROOT / "final_models" / "pretrained_models",

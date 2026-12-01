@@ -1,613 +1,492 @@
-# IndianMaterialsAI (IndianMatter Platform)
+# IndianMatter (IndianMaterialsAI)
 
 <p align="center">
-  <a href="https://github.com/SaiSubodh27/IndianMatter"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repo" /></a>
-  <a href="https://huggingface.co/SaiSubodh/indianmatter-models"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models%20Hub-yellow?style=for-the-badge" alt="Hugging Face Models" /></a>
+  <a href="https://github.com/khub-crystalparadigm/indianmatter"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repo" /></a>
+  <a href="https://huggingface.co/SaiSubodh/indianmatter-models"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-29%20Models%20Hub-yellow?style=for-the-badge" alt="Hugging Face Models" /></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11" /></a>
   <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-2.2+-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch 2.2+" /></a>
+  <a href="https://docs.docker.com/"><img src="https://img.shields.io/badge/Docker-Compose%20Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Compose Ready" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="License: MIT" /></a>
 </p>
 
-> **Next-Generation High-Throughput Materials Discovery & Quantum Property Screening Engine**  
-> Accelerated computational synthesis, graph neural network property prediction, and thermodynamic stability screening for solid-state battery electrolytes and functional crystalline materials.
+> **High-Throughput Materials Discovery, Generative Crystallography, & Quantum Property Screening Platform**  
+> Accelerated computational synthesis, graph neural network property prediction, ionic transport screening, and thermodynamic stability verification for solid-state battery electrolytes and functional inorganic crystals.
 
 ---
 
-### 🌐 Official Repositories & Hub Links
-- **GitHub Source Code:** [https://github.com/SaiSubodh27/IndianMatter](https://github.com/SaiSubodh27/IndianMatter)
-- **Hugging Face Model Hub:** [https://huggingface.co/SaiSubodh/indianmatter-models](https://huggingface.co/SaiSubodh/indianmatter-models) (All 29 pre-trained checkpoints, force fields & ML models)
+### Official Repositories & Model Hub
+- **GitHub Source Code:** [https://github.com/khub-crystalparadigm/indianmatter](https://github.com/khub-crystalparadigm/indianmatter)
+- **Hugging Face Model Hub:** [https://huggingface.co/SaiSubodh/indianmatter-models](https://huggingface.co/SaiSubodh/indianmatter-models) (Hosts all **29 pre-trained checkpoints, GNNs, universal potentials, and ensembles** cleanly decoupled from Git)
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 
-1. [Executive Overview](#-executive-overview)
-2. [End-to-End System Architecture](#-end-to-end-system-architecture)
-3. [Core Workflow & Data Pipelines](#-core-workflow--data-pipelines)
-4. [Complete Tech Stack](#-complete-tech-stack)
-5. [Project Directory Layout](#-project-directory-layout)
-6. [Core Functional Modules](#-core-functional-modules)
-7. [Physics-Informed Property Taxonomy](#-physics-informed-property-taxonomy)
-8. [REST API Route Reference](#-rest-api-route-reference)
-9. [Installation & Setup](#-installation--setup)
-10. [Environment Variables](#-environment-variables)
-11. [Deployment & Hardware Targets](#-deployment--hardware-targets)
-12. [Operational Standards & Contributor Guidelines](#-operational-standards--contributor-guidelines)
-13. [Contact & Enquiries](#-contact--enquiries)
-14. [License & Acknowledgments](#-license--acknowledgments)
-
----
-
-## 🔬 Executive Overview
-
-**IndianMaterialsAI** closes the gap between expensive *ab initio* Density Functional Theory (DFT) calculations and high-throughput materials discovery. Traditional experimental synthesis and quantum mechanical calculations take weeks to months per crystal candidate. This platform delivers sub-second property inference and thermodynamic stability verification through a unified surrogate model stack.
-
-### Key Capabilities:
-- **Unified Deep Learning Surrogates:** Powered by **CrystalFormer** (space-group-aware geometric transformers), pre-trained **CHGNet** universal graph potentials, and **IonCast** ensemble stacking.
-- **Thermodynamic Grounding ($E_{\text{hull}}$):** Every structural prediction calculates the energy above the convex hull against the Materials Project Phase Diagram database, identifying true synthesizable candidates ($\le 25\text{ meV/atom}$).
-- **Dual Inference Modes:**
-  - *Interactive Single-Structure Analysis:* Immediate assessment of `.cif` crystals or stoichiometry formulas.
-  - *Parallel Batch Processing:* Asynchronous queue processing up to 500 `.cif` structures or zipped archives with live polling and consolidated CSV export.
-- **Crystal Lattice Synthesis & Doping:** Algorithmic generation of CIF files from chemical formulas, dopant substitutions, and structure symmetry optimization.
-- **WebGL 3D Crystallography:** Interactive 3D lattice visualizer with coordination polyhedra, unit-cell vectors, and bond-distance measurement.
-- **Multi-Database Federation:** Unified querying across Materials Project, AFLOW, OQMD, JARVIS, and the internal IndianMatter database.
-- **Literature & RAG Integration:** Scientific literature indexing powered by Supabase and OpenAlex data schemas.
+1. [Executive Overview](#1-executive-overview)
+2. [How Models Are Hosted & Loaded (Hugging Face Hub)](#2-how-models-are-hosted--loaded-hugging-face-hub)
+3. [End-to-End System Architecture](#3-end-to-end-system-architecture)
+4. [Quick Start on Any New Device (Docker — Recommended)](#4-quick-start-on-any-new-device-docker--recommended)
+5. [Bare-Metal Setup on Any New Device (Windows / macOS / Linux)](#5-bare-metal-setup-on-any-new-device-windows--macos--linux)
+6. [Complete Tech Stack](#6-complete-tech-stack)
+7. [Project Directory Layout](#7-project-directory-layout)
+8. [Core Functional Modules](#8-core-functional-modules)
+9. [Physics-Informed Property Taxonomy](#9-physics-informed-property-taxonomy)
+10. [REST API Route Reference](#10-rest-api-route-reference)
+11. [Environment Variables Reference](#11-environment-variables-reference)
+12. [Verification, Diagnostics & Troubleshooting](#12-verification-diagnostics--troubleshooting)
+13. [Operational Standards & Contact](#13-operational-standards--contact)
 
 ---
 
-## 🏛️ End-to-End System Architecture
+## 1. Executive Overview
+
+**IndianMatter** bridges the gap between expensive *ab initio* Density Functional Theory (DFT) simulations and high-throughput solid-state materials discovery. Instead of waiting weeks per crystal candidate, the platform provides sub-second surrogate predictions, generative CIF structure synthesis, and thermodynamic hull verification across decoupled microservices.
+
+### Core Capabilities
+- **Generative CIF Synthesis (`CrystaLLM` + `MACE-MP-0`):** Generate valid crystallographic information files (`.cif`) from plain chemical formulas (e.g., `Li7La3Zr2O12`, `Li3PS4`, Al-doped variants), enforce space-group symmetries, and perform float64 lattice relaxation.
+- **Multi-Property Neural Surrogates (`CrystalFormer` + `CHGNet` + `M3GNet` + `BFSY`):** Predict bulk modulus ($K$), shear modulus ($G$), formation energy ($E_f$), electronic band gap ($E_g$), Young's modulus ($E$), fracture toughness ($K_{Ic}$), Poisson's ratio, and thermal conductivity.
+- **Fast-Ion Conductivity Screening (`IonCast v5/v6`):** Stacking ensemble (LightGBM, XGBoost, CatBoost, HistGradientBoosting, ExtraTrees, PyTorch MLPs + Ridge meta-learner + residual corrector) predicting activation energy ($E_a$), Arrhenius prefactor ($\log_{10} A$), and temperature-dependent ionic conductivity ($\sigma_i$).
+- **Thermodynamic Stability Grounding ($E_{\text{hull}}$):** Computes energy above the convex hull against Materials Project phase diagrams (`mp_cache/`) using `pymatgen`.
+- **High-Throughput Batch Pipeline:** Asynchronous job queue supporting bulk `.cif` / `.zip` screening with live status polling and CSV/ZIP report export.
+- **Federated Materials Catalog & Literature Search:** Unified exploration across Materials Project, AFLOW, OQMD, JARVIS-DFT, and the internal IndianMatter database in MongoDB, alongside scientific literature indexed via Supabase.
+
+---
+
+## 2. How Models Are Hosted & Loaded (Hugging Face Hub)
+
+To keep the Git repository lightweight and portable across devices, **heavy binary weights (`.pt`, `.pth.tar`, `.model`, `.pkl`, and `MACE`/`CrystaLLM` checkpoints) are NOT stored in Git history**. Instead, all **29 verified model artifacts (~781.8 MB total)** are hosted publicly on Hugging Face Hub:
+
+**Repository:** [https://huggingface.co/SaiSubodh/indianmatter-models](https://huggingface.co/SaiSubodh/indianmatter-models)
+
+### Model Inventory on Hugging Face
+
+| Model Family | Files on Hugging Face (`SaiSubodh/indianmatter-models`) | Framework / Engine | Target Physical Property |
+|---|---|---|---|
+| **CrystaLLM** | `crystallm/crystallm_v1_small/ckpt.pt` | PyTorch / nanoGPT | Autoregressive CIF generation from chemical formulas & space groups |
+| **CrystalFormer (MP)** | `crystalformer/mp_e_form.ckpt`, `crystalformer/mp_bandgap.ckpt`, `crystalformer/mp_bulk_modulus.ckpt`, `crystalformer/mp_shear_modulus.ckpt` | PyTorch Lightning / PyG | Formation energy, band gap, bulk modulus, shear modulus |
+| **CrystalFormer (JARVIS)** | `crystalformer/jarvis_ehull.ckpt`, `crystalformer/jarvis_formation_energy.ckpt`, `crystalformer/jarvis_mbj_bandgap.ckpt`, `crystalformer/jarvis_opt_bandgap.ckpt`, `crystalformer/jarvis_total_energy.ckpt` | PyTorch Lightning / PyG | JARVIS 3D-DFT $E_{\text{hull}}$, $E_f$, MBJ/OPT band gaps, total energy |
+| **IonCast v5/v6 Stack** | `ioncast/v5_base_models.pkl`, `ioncast/v5_mlp_models.pkl`, `ioncast/v5_meta_model.pkl`, `ioncast/v5_model2_A.pkl`, `ioncast/v6_corrector_model.pkl`, `ioncast/v5_quantile_transformer.pkl`, `ioncast/base_cols.pkl`, `ioncast/a_cols.pkl` | Scikit-learn / LightGBM / XGBoost / CatBoost / PyTorch | Activation energy ($E_a$), Arrhenius prefactor ($\log_{10} A$), ionic conductivity ($\sigma_i$) |
+| **CHGNet** | `chgnet/chgnet_model.pt`, `chgnet/chgnet_0.3.0_e29f68s314m37.pth.tar` | PyTorch / CHGNet | Universal interatomic energy, forces, stress tensor, magmom, fallback GNN |
+| **M3GNet** | `m3gnet/model.json`, `m3gnet/model.pt`, `m3gnet/state.pt`, `m3gnet/matpes_2025_2/model.json`, `m3gnet/matpes_2025_2/model.pt`, `m3gnet/matpes_2025_2/state.pt` | MatGL 2.x & MatGL 4.x | PES relaxation & finite-difference elastic moduli (`MP-2021.2.8` & `MatPES-PBE-2025.2`) |
+| **MACE-MP-0** | `mace/20231203mace128L1_epoch199model`, `mace/2023-12-10-mace-128-L0_energy_epoch-249.model` | MACE-Torch | Equivariant medium potential (CIF float64 relaxation) & small potential (fast screening) |
+| **BFSY Pipeline** | `prediction/bfsy_pipeline.pkl` | Scikit-learn / LightGBM | Unified 21-feature CHGNet-derived Bulk/Shear/Young's/$E_f$ pipeline |
+
+### Three Ways Models Load on a New Device
+
+1. **Automatic On-Demand Streaming & Caching (Zero Manual Setup):**
+   All Python loaders check local paths first (`/models/*`, `property_prediction_models/pretrained_models/`, `property_prediction_models/hf_weights/*`, etc.). If a checkpoint is missing on a fresh machine, the loader automatically calls `huggingface_hub.hf_hub_download()` against `HF_MODEL_REPO_ID` (`SaiSubodh/indianmatter-models` by default) and caches it under `property_prediction_models/`:
+   - **IonCast Ensemble:** [`backend/model_paths.py`](backend/model_paths.py) automatically downloads all 8 IonCast `.pkl` files to `property_prediction_models/ioncast/`.
+   - **CrystalFormer Checkpoints:** [`property_prediction_models/CrystalFormer/crystalformer_service.py`](property_prediction_models/CrystalFormer/crystalformer_service.py) automatically downloads the 4 MP checkpoints (`mp_e_form.ckpt`, `mp_bandgap.ckpt`, `mp_bulk_modulus.ckpt`, `mp_shear_modulus.ckpt`) to `property_prediction_models/CrystalFormer/crystalformer/` (or falls back smoothly to CHGNet neural inference on CPU machines without custom CUDA kernels).
+   - **CrystaLLM & MACE-MP-0:** [`cif_generator/cif_pipeline/config.py`](cif_generator/cif_pipeline/config.py) automatically downloads `crystallm/crystallm_v1_small/ckpt.pt` and `mace/20231203mace128L1_epoch199model` into `property_prediction_models/`.
+
+2. **One-Command Pre-Download (Recommended Before Running Offline or Benchmarking):**
+   Pull the entire 29-model snapshot in one command into `property_prediction_models/hf_weights/`:
+   ```bash
+   pip install huggingface_hub
+   python scripts/download_models_from_hf.py
+   ```
+   Optional flags:
+   ```bash
+   python scripts/download_models_from_hf.py --repo-id SaiSubodh/indianmatter-models --target-dir property_prediction_models/hf_weights
+   ```
+
+3. **Immutable Docker Model-Store Container (Zero Dependency Conflicts):**
+   Use [`docker-compose.models.yml`](docker-compose.models.yml) with `FETCH_FROM_HF=true` to pull all 29 weights from Hugging Face into the `indianmatter-model-store` image and mount `/models:ro` across isolated Python runtime containers.
+
+*(Maintainers syncing new local weights back to Hugging Face can run `python scripts/push_to_huggingface.py --only-new` with `HF_TOKEN` configured.)*
+
+---
+
+## 3. End-to-End System Architecture
+
+IndianMatter separates the API gateway from heavy ML execution and UI rendering:
 
 ```mermaid
 flowchart TB
-    subgraph CLIENT["Frontend Client (React 18 + Vite + Three.js)"]
-        UI["Modern Web Interface (Tailwind CSS)"]
-        ROUTER["React Router DOM (App.tsx)"]
-        AUTH_CTX["Auth Context (JWT / OAuth2)"]
-        WEBGL["Three.js 3D Crystallographic Canvas"]
-        API_LIB["materialsPredictionApi.ts / supabase.ts"]
+    subgraph CLIENT["Frontend Client (Port 5173 — frontend/)"]
+        UI["React 18 + TypeScript + Tailwind UI"]
+        WEBGL["Three.js / 3Dmol Crystal Viewer"]
+        SUPABASE_CLI["Research Papers Client (Supabase)"]
     end
 
-    subgraph API_GATEWAY["Backend API Gateway (FastAPI + Uvicorn)"]
-        AUTH["Auth Router (/api/auth)"]
-        USER["User Router (/api/users)"]
-        CALC["Calculations Router (/api/calculations)"]
-        TRANS["Transport Router (/api/calculations/ionic-conductivity)"]
-        EXT_DB["Federated DBs (/api/materials, /api/aflow, /api/oqmd, /api/jarvis)"]
-        CIF_APP["CIF Generator App (/cif/api)"]
+    subgraph GATEWAY["Main API Gateway (Port 8000 — backend/)"]
+        API_GW["FastAPI Gateway (backend/main.py)"]
+        AUTH["JWT & OAuth2 (Google / GitHub)"]
+        DB_ROUTES["Federated DBs (MP, OQMD, AFLOW, JARVIS, IndianMatter)"]
+        MONGO[("MongoDB 7 (Port 27017)")]
     end
 
-    subgraph ML_STACK["Scientific AI & Surrogate Engines"]
-        CF["CrystalFormer Service (Bulk, Shear, Ef, BandGap)"]
-        CHG["CHGNet Universal GNN Potential (Relaxation)"]
-        M3G["MatGL / M3GNet Finite Displacement"]
-        IONCAST["IonCast v5/v6 Stack (Ea, logA, Arrhenius Conductivity)"]
-        BFSY["BFSY Pipeline Surrogate"]
-        DERIVED["Analytical Continuum Mechanics Engine"]
+    subgraph INFERENCE["Standalone Inference Engine (Port 8001 — inference_service/)"]
+        INF_API["Internal Inference API (/internal/v1/*)"]
+        CF["CrystalFormer & CHGNet Pipeline"]
+        ION["IonCast v5/v6 Arrhenius Stack"]
+        CIF_GEN["CIF Generator (CrystaLLM + MACE-MP-0)"]
+        EHULL["EHull Phase Diagram Service + mp_cache/"]
     end
 
-    subgraph THERMO["Thermodynamic Stability Engine"]
-        EHULL["EHullService (Energy Above Hull)"]
-        PD["pymatgen PhaseDiagram Builder"]
-        MP_CACHE[("Local Disk Cache: mp_cache/")]
+    subgraph HF["Hugging Face Hub"]
+        HF_REPO["SaiSubodh/indianmatter-models (29 Artifacts)"]
     end
 
-    subgraph EXTERNAL["Databases & External Cloud Services"]
-        MP_API["Materials Project REST API"]
-        MONGO[("MongoDB: IndianMaterialsAI")]
-        SUPABASE[("Supabase: Research Papers DB")]
-        OAUTH_PROV["Google & GitHub OAuth Services"]
-    end
-
-    %% Client Connections
-    UI --> ROUTER --> API_LIB
-    API_LIB -->|HTTP / REST| API_GATEWAY
-    API_LIB -->|Read-only Papers| SUPABASE
-    UI --> WEBGL
-
-    %% Gateway Connections
-    CALC --> CF
-    CALC --> BFSY
-    CALC --> CHG
-    TRANS --> IONCAST
-    CALC --> EHULL
-
-    %% Thermo Connections
-    EHULL --> PD
-    EHULL <--> MP_CACHE
-    EHULL <-->|Query Systems| MP_API
-
-    %% Backend DB Connections
-    AUTH --> MONGO
-    USER --> MONGO
-    AUTH <--> OAUTH_PROV
-    EXT_DB <--> MP_API
+    UI -->|REST JSON| API_GW
+    UI -->|Read-only| SUPABASE_CLI
+    API_GW -->|User/Catalog Data| MONGO
+    API_GW -->|X-Internal-Service-Key| INF_API
+    INF_API --> CF
+    INF_API --> ION
+    INF_API --> CIF_GEN
+    CF --> EHULL
+    HF_REPO -.->|Auto-stream / snapshot_download| INFERENCE
 ```
 
----
-
-## 🔄 Core Workflow & Data Pipelines
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as Materials Scientist
-    participant UI as Web Dashboard
-    participant API as FastAPI Gateway
-    participant CF as CrystalFormer / Surrogate Engine
-    participant EH as EHull Service
-    participant MP as Materials Project API
-    participant Cache as Local mp_cache/
-
-    User->>UI: Upload .cif file or enter formula (e.g. Li3PS4)
-    UI->>API: POST /api/calculations/predict-properties
-    
-    API->>CF: Execute Crystal Graph Feature Extraction
-    alt CUDA GPU Active
-        CF->>CF: Run PyG Checkpoints (Bulk, Shear, Ef, Band Gap)
-    else CPU / Fallback Mode
-        CF->>CF: Run CHGNet feature extractor & calibrated regressions
-    end
-
-    CF->>CF: Compute derived mechanics (Young's modulus, K_Ic, Poisson's, Pugh's)
-    
-    API->>EH: Request Thermodynamic Stability (E_hull)
-    EH->>Cache: Check cached chemical phase diagram
-    alt Cache Miss
-        EH->>MP: Fetch competing thermodynamic entries
-        MP-->>Cache: Save system JSON to mp_cache/
-    end
-
-    alt Known Crystal Match
-        EH-->>API: Return Exact Ground Truth E_hull
-    else Novel Structure
-        EH->>CF: Relax atomic coordinates via CHGNet
-        EH->>EH: Construct Phase Diagram & calculate distance to convex hull
-        EH-->>API: Return novel E_hull + synthesizability badge
-    end
-
-    API->>UI: Consolidated response (Quantum, Mechanics, Thermodynamics, Transport)
-    UI->>User: Interactive metrics, radar charts, 3D lattice, and CSV/ZIP download
-```
+In addition, [`docker-compose.models.yml`](docker-compose.models.yml) provides **version-isolated inference containers** (`cif-generator` on `:8002`, `crystalformer` on `:8003`, `atomistic-surrogate` on `:8001`, backed by `model-store`) for environments where `numpy==1.26.4` (`CrystalFormer`/`CrystaLLM`) and `torch==2.5.1`/`matgl` (`CHGNet`/`M3GNet`) must remain isolated.
 
 ---
 
-## 🛠️ Complete Tech Stack
+## 4. Quick Start on Any New Device (Docker — Recommended)
 
-### 1. Frontend Architecture
-| Layer | Technology | Details |
-|---|---|---|
-| **Core Framework** | React 18 (`react`, `react-dom` ^18.2.0) | Component-driven UI |
-| **Language** | TypeScript (^5.0.2) | Strict type contracts across APIs |
-| **Build Tooling** | Vite (^4.4.5) | Fast HMR, ESM bundling, GPU dev mode (`npm run dev:gpu`) |
-| **Routing** | React Router DOM (^6.30.3) | Declarative public & authenticated routes |
-| **Styling** | Tailwind CSS (^3.3.2) + PostCSS | Custom color palettes (`im.orange`, `im.cream`, `im.surface`) |
-| **Animations** | Framer Motion (^12.38.0) | Smooth state transitions & deck settle effects |
-| **3D Graphics** | Three.js (^0.186.0) + `@types/three` | WebGL crystallographic lattice viewer |
-| **Icons** | Lucide React (^0.454.0) | Minimalist iconography |
-| **Authentication** | `@react-oauth/google` (^0.13.5), `jwt-decode` | Single Sign-On (SSO) & token decode |
-| **Typography** | Inter, Space Grotesk, JetBrains Mono, Caveat | Google Fonts integration |
-
-### 2. Backend Architecture
-| Layer | Technology | Details |
-|---|---|---|
-| **Web Framework** | FastAPI (≥0.115.0) | High-performance async ASGI application |
-| **ASGI Server** | Uvicorn (≥0.30.0) | Production ASGI server with reload support |
-| **Data Validation** | Pydantic v2 (≥2.12.4), `pydantic-settings` | Request/response schema contracts |
-| **Legacy Sub-app** | Flask (==3.1.3), `flask-cors` | Sub-mounted legacy CIF generator app (`/cif`) |
-| **Session & CORS** | Starlette (≥0.38.6) | CORS headers and session cookies |
-| **Authentication** | PyJWT (≥2.12.1), `passlib[bcrypt]`, `authlib` | OAuth2 Bearer tokens, GitHub/Google flows |
-| **Background Tasks** | FastAPI `BackgroundTasks`, APScheduler (==3.11.2) | Asynchronous batch job execution |
-
-### 3. Machine Learning & Materials Informatics
-| Category | Libraries / Models | Description |
-|---|---|---|
-| **Deep Learning** | PyTorch (≥2.5.0), PyTorch Lightning (==2.6.1) | Primary deep learning engine |
-| **Geometric GNN** | PyTorch Geometric (`torch-geometric` ==2.7.0) | Crystal graph representation & convolution |
-| **Inference Runtime** | ONNX Runtime (==1.26.0), MACE-Torch (≥0.3.0) | Optimized model execution |
-| **Materials Graph** | MatGL (==2.1.1), CHGNet (≥0.1.4) | Universal machine learning interatomic potentials |
-| **Crystallography** | `pymatgen` (≥2025.10.7), `spglib` (≥2.7.0), `ASE` (≥3.29.0) | Unit-cell manipulations, symmetry, space groups |
-| **Materials APIs** | `mp-api` (≥0.46.0), `jarvis-tools` (≥2024.1.1) | Direct connectivity to Materials Project & JARVIS |
-| **Featurization** | `matminer` (≥0.10.0) | MAGPIE composition, symmetry, and density features |
-| **Ensemble Models** | `scikit-learn` (≥1.7.0), `xgboost` (≥3.4.1), `lightgbm` (≥4.7.0), `catboost` | IonCast stacking ensemble (v5/v6) |
-| **Data Science** | `numpy` (≥2.4.4), `pandas` (≥2.3.0), `scipy` (≥1.17.0), `pyarrow` | High-performance matrix and tabular processing |
-
-### 4. Databases & Storage
-| Store | Engine | Usage |
-|---|---|---|
-| **User & App Data** | MongoDB via `pymongo` (≥4.16.0) | Users collection, saved materials, job metadata |
-| **Relational / ORM** | PostgreSQL via `psycopg2`, `SQLAlchemy` (==2.0.50) | Relational tabular records |
-| **Research Papers** | Supabase (`@supabase/supabase-js` ^2.117.3) | Read-only published paper search via `papers` table |
-| **Thermodynamic Cache** | Local filesystem (`mp_cache/*.json`) | Cached chemical system phase diagrams |
-
-### 5. LLM & NLP Ecosystem
-| Provider / Library | Purpose |
-|---|---|
-| **OpenAI / Anthropic / Google GenAI / Groq** | Multi-provider LLM inference |
-| **LiteLLM (==1.98.0) / RouteLLM (==0.2.0)** | Unified prompt routing and cost optimization |
-| **Transformers / Sentence-Transformers** | Hugging Face embedding pipelines |
-| **PyMuPDF / PyPDF2 / BeautifulSoup4 / BibTeXParser** | Literature paper scraping and parsing |
-
----
-
-## 📁 Project Directory Layout
-
-The platform is structured into **four specialized, decoupled directories**:
-
-```text
-Final_ validation/
-│
-├── 1) backend/                                # Core API Gateway & Platform Services
-│   ├── main.py                                # FastAPI application entry point, lifespan, & sub-app mounting
-│   ├── requirements.txt                       # Python dependencies
-│   ├── auth.py / database.py                  # JWT authentication logic & MongoDB connection
-│   ├── db_models.py                           # Pydantic & database schema models
-│   ├── model_service.py                       # IonCast v5/v6 stacking ensemble loader
-│   ├── model_paths.py                         # Dynamic path resolver for pre-trained weights
-│   ├── predict_ionic_conductivity.py          # Unified Arrhenius & feature extractor runner
-│   ├── api/
-│   │   └── calculator_router.py               # Main prediction, batch, and metric router
-│   ├── routes/                                # Domain-specific REST API routers
-│   │   ├── auth_routes.py                     # Register, Login, OAuth2 callbacks
-│   │   ├── user_routes.py                     # User profile, history, bookmarks
-│   │   ├── cif_routes.py                      # CIF parsing & descriptor extraction
-│   │   ├── transport_router.py                # Ionic conductivity & Arrhenius evaluation
-│   │   ├── materials_routes.py                # Materials Project integration
-│   │   ├── oqmd.py / aflow.py / jarvis.py     # External federated database endpoints
-│   │   ├── database_routes.py                 # Dataset pagination and querying
-│   │   └── indianmatter.py                    # IndianMatter custom database queries
-│   ├── services/                              # Background services (MongoDB, export packages, DB federation)
-│   ├── utils/                                 # Structural analysis, GNN feature helpers
-│   ├── workers/                               # Asynchronous batch prediction workers
-│   └── mp_cache/                              # Local JSON cache for chemical phase diagrams
-│
-├── 2) frontend/                               # React 18 + Vite + Three.js Web Application
-│   ├── package.json                           # Frontend dependencies & npm build scripts
-│   ├── vite.config.ts                         # Vite configuration with path aliases (@/*)
-│   ├── tailwind.config.js                     # Custom design system and palette tokens
-│   ├── tsconfig.json                          # TypeScript compiler configuration
-│   ├── index.html                             # Single-Page Application HTML entry point
-│   ├── dist/                                  # Production compiled bundle
-│   ├── public/                                # Static media, 3D assets, logos, and textures
-│   └── src/                                   # Application source code
-│       ├── App.tsx                            # Central client-side router & providers
-│       ├── main.tsx                           # Application bootstrap
-│       ├── components/                        # Reusable UI widgets & protected route wrappers
-│       ├── contexts/                          # Global state contexts (AuthContext, etc.)
-│       ├── layouts/                           # Shell layouts (MainLayout, PublicLayout)
-│       ├── lib/                               # Shared API clients (materialsPredictionApi, supabase)
-│       ├── data/                              # Static presets, benchmarks, IndianMatter datasets
-│       └── pages/                             # Feature pages (LandingPage, Dashboard, Predict, Structures, etc.)
-│
-├── 3) cif_generator/                          # Algorithmic CIF Generation & Crystal Synthesis
-│   ├── __init__.py                            # Python package entry
-│   ├── webapp.py                              # Standalone & mountable CIF Generator FastAPI app (mounted at /cif)
-│   ├── cif_descriptors.py                     # Crystallographic descriptor extraction
-│   ├── cif_pipeline/                          # Core algorithmic synthesis engine
-│   │   ├── orchestrator.py                    # Multi-stage synthesis pipeline coordinator
-│   │   ├── classify.py / filter_rules.py      # Chemical formula classification & validation
-│   │   ├── generate.py / supercell.py         # Prototype lattice builders & supercells
-│   │   ├── doping.py / general_doping.py      # Fractional site substitution & cation doping
-│   │   ├── spinel_build.py / spinel_cif.py    # Spinel-specific coordination & occupancy builders
-│   │   ├── symmetry_matrix.py                 # Wyckoff site and symmetry constraints
-│   │   └── relax.py                           # MACE-MP-0 float64 ionic relaxation
-│   ├── cif_analyzer/                          # Standalone CIF verification and analyzer tools
-│   └── frontend/                              # Dedicated web UI for CIF synthesis pipeline
-│
-├── 4) property_prediction_models/             # Scientific ML, GNN Surrogates & Model Weights
-│   ├── __init__.py                            # Python package entry
-│   ├── CrystalFormer/                         # Space-group-aware geometric transformer package
-│   │   ├── crystalformer_service.py           # Unified service wrapper for GNN inference
-│   │   ├── derived_properties.py              # Analytical mechanics (Young's, fracture toughness)
-│   │   ├── cif_generator_bridge.py            # Bridge connecting cif_pipeline and CrystalFormer
-│   │   └── weights/                           # Checkpoints (Bulk, Shear, Ef, Band Gap)
-│   ├── Surrogative_models/                    # Stored ML artifacts & validation
-│   │   ├── feature_extractor.py               # Magpie & structural featurizer
-│   │   └── final_validation/                  # Prediction validation & confidence bounds
-│   ├── prediction/                            # Property prediction pipelines
-│   │   ├── BFSY_pipeline.py                   # Fallback property surrogate pipeline
-│   │   ├── bfsy_pipeline.pkl                  # Serialized BFSY model pipeline
-│   │   └── EHull_Prediction_Tool/             # Convex hull thermodynamic stability engine
-│   ├── calculations/                          # Quantum mechanical & continuum mechanics algorithms
-│   │   ├── descriptor_pipeline.py             # Geometric and neighbor-distance statistics
-│   │   ├── continuum_mechanics.py             # Voigt-Reuss-Hill elastic tensor averaging
-│   │   └── alignn_properties.py               # ALIGNN graph neural network property inference
-│   ├── models/ & prediction_models/           # Adapters for CHGNet, M3GNet, MACE, and Model Registry
-│   ├── pretrained_models/                     # Production pre-trained models (.pkl)
-│   │   ├── v5_base_models.pkl                 # Base learners (LightGBM, XGBoost, CatBoost, HGB, ET)
-│   │   ├── v5_meta_model.pkl                  # Meta-learner for activation energy (Ea)
-│   │   ├── v5_mlp_models.pkl                  # Multi-layer perceptron neural surrogate
-│   │   ├── v5_model2_A.pkl                    # Pre-exponential factor (logA) predictor
-│   │   ├── v5_quantile_transformer.pkl        # 343-feature fitted quantile transformer
-│   │   ├── v6_corrector_model.pkl             # Residual error corrector
-│   │   ├── chgnet_bandgap_model.pkl           # Band gap surrogate
-│   │   ├── chgnet_Ef_model.pkl                # Formation energy surrogate
-│   │   ├── chgnet_logG_model.pkl              # Shear modulus surrogate
-│   │   ├── chgnet_logK_model.pkl              # Bulk modulus surrogate
-│   │   ├── chgnet_thermal_model.pkl           # Thermal conductivity surrogate
-│   │   ├── a_cols.pkl                         # Model A feature column definitions
-│   │   └── base_cols.pkl                      # Base 343 feature column definitions
-│   └── final_models/                          # Universal neural potentials
-│       ├── chgnet_weights/                    # CHGNet PyTorch checkpoint
-│       ├── m3gnet_weights/                    # M3GNet PyTorch checkpoint
-│       └── mace_weights/                      # MACE-MP-0 PyTorch checkpoint
-│
-├── offline_training_and_research/             # Offline notebooks, dataset caches, training scripts
-└── docs/                                      # Master documentation & architecture records
-```
-
----
-
-## 💡 Core Functional Modules
-
-### 1. Unified Property Prediction (`/app/predict`)
-- Direct drag-and-drop CIF upload or formula input.
-- Real-time prediction of fundamental quantum properties and continuum mechanics.
-- Temperature slider ($250\text{ K} - 1000\text{ K}$) for Arrhenius conductivity extrapolation.
-- Synthesizability confidence indicator based on feature coverage and domain validity.
-
-### 2. High-Throughput Batch Screening (`/app/batch`)
-- Processes up to **500 `.cif` files** or compressed `.zip` archives.
-- Automated pre-flight syntax and disorder validation.
-- Background asynchronous queue with live polling:
-  - Progress percentage, completed file count, and current file indicator.
-- Download consolidated output as a standardized CSV report or ZIP package.
-
-### 3. CIF Structure Synthesis & Doping (`/app/cif-gen`)
-- Converts plain chemical formulas (e.g. `Li7La3Zr2O12`) into crystallographic coordinates.
-- Supports fractional dopant substitution (e.g., Al-doped LLZO).
-- Symmetry space group analyzer, density check, and unit cell vector calculation.
-
-### 4. 3D Crystallographic Lattice Viewer (`/app/structures`)
-- High-performance Three.js WebGL canvas.
-- Features:
-  - Interactive orbit rotation, pan, and zoom.
-  - Coordination polyhedra rendering.
-  - Unit cell bounding boxes.
-  - Atom-to-atom distance and angle measurements.
-
-### 5. Federated Materials Explorer (`/app/materials`)
-- Unified search across 5 repositories:
-  - **Materials Project** (DFT-grounded calculations)
-  - **AFLOW** (Automated materials discovery library)
-  - **OQMD** (Open Quantum Materials Database)
-  - **JARVIS-DFT** (NIST materials database)
-  - **IndianMatter DB** (Custom lithium solid-state electrolyte library)
-
----
-
-## 📐 Physics-Informed Property Taxonomy
-
-| Physical Class | Property | Engine | Mathematical Formulation / Significance | Target Solid-State Boundary |
-|---|---|---|---|---|
-| **Core Quantum** | Bulk Modulus ($K$) | CrystalFormer GNN | Direct regression (`mp_bulk_modulus.ckpt`) | Uniform hydrostatic compression resistance |
-| **Core Quantum** | Shear Modulus ($G$) | CrystalFormer GNN | Direct regression (`mp_shear_modulus.ckpt`) | Resistance to plastic shear strain |
-| **Core Quantum** | Formation Energy ($E_f$) | CrystalFormer GNN | Direct regression (`mp_e_form.ckpt`) | Ground-state thermodynamic formation energy |
-| **Core Quantum** | Band Gap ($E_g$) | CrystalFormer GNN | Direct regression (`mp_bandgap.ckpt`) | $E_g > 2.5\text{ eV}$ (electronic insulator) |
-| **Derived Mechanics** | Young's Modulus ($E$) | Continuum Mechanics | $E = \frac{9KG}{3K + G}$ | Uniaxial stiffness for separator integrity |
-| **Derived Mechanics** | Fracture Toughness ($K_{Ic}$) | Mazhnik-Oganov | $K_{Ic} = \alpha \cdot V_0^{1/6} \cdot G \cdot \sqrt{K/G}$ | Resistance to lithium dendrite penetration |
-| **Derived Mechanics** | Poisson's Ratio ($\nu$) | Elasticity Tensor | $\nu = \frac{3K - 2G}{2(3K + G)}$ | Ductility criterion ($\nu > 0.26$ ductile) |
-| **Derived Mechanics** | Pugh's Ratio ($K/G$) | Pugh Criteria | Ratio $K / G$ | Ductility boundary ($K/G > 1.75$ ductile) |
-| **Derived Transport** | Electronic Cond. ($\sigma_e$) | Arrhenius Intrinsic | $\sigma_e = \sigma_0 \exp(-E_g / 2k_B T)$ | Dendrite suppression criterion ($\sigma_e < 10^{-10}\text{ S/cm}$) |
-| **Thermodynamics** | Distance to Hull ($E_{\text{hull}}$) | `EHullService` | Distance to Convex Hull Decomposition | $\mathbf{E_{\text{hull}} \le 25\text{ meV/atom}}$ (Synthesizable) |
-| **Fast-Ion Transport** | Ionic Conductivity ($\sigma_i$) | IonCast v5/v6 Stack | $\sigma_i(T) = \frac{\sigma_0}{T} \exp(-E_a / k_B T)$ | High-throughput fast lithium transport |
-
----
-
-## 🌐 REST API Route Reference
-
-### Authentication & Users
-- `POST /api/auth/register` — Register a new account.
-- `POST /api/auth/login` — Authenticate and receive a JWT Bearer token.
-- `GET /api/auth/google/login` & `GET /api/auth/google/callback` — Google OAuth2 workflow.
-- `GET /api/auth/github/login` & `GET /api/auth/github/callback` — GitHub OAuth2 workflow.
-- `GET /api/users/profile` — Fetch current user profile.
-- `POST /api/users/save-material` — Bookmark a material configuration.
-
-### Calculations & Predictions
-- `POST /api/calculations/predict-properties` — Unified prediction endpoint for single CIF uploads.
-- `POST /api/calculations/crystalformer/predict` — Direct CrystalFormer inference.
-- `POST /api/calculations/analyze-mechanical` — Specialized mechanical property analysis.
-- `POST /api/calculations/analyze-electrical` — Electronic band gap surrogate analysis.
-- `POST /api/calculations/analyze-thermal` — Thermal conductivity / phonon proxy.
-- `POST /api/calculations/ionic-conductivity` — IonCast activation energy and Arrhenius conductivity.
-
-### High-Throughput Batch Inference
-- `GET /api/calculations/batch-properties` — List available properties for batch jobs.
-- `GET /api/calculations/batch-sample-cifs` — Download sample CIF files for testing.
-- `POST /api/calculations/batch-predict` — Submit a batch of CIF files for asynchronous execution.
-- `GET /api/calculations/batch-predict/status/{job_id}` — Poll execution progress and current file.
-- `GET /api/calculations/batch-predict/results/{job_id}` — Fetch JSON summary and completed records.
-- `GET /api/calculations/batch-predict/download/{job_id}` — Download final consolidated CSV report.
-
-### CIF Synthesis & Federated Databases
-- `POST /cif/api/generate` — Generate a CIF crystal from a stoichiometry formula.
-- `POST /cif/api/doped-cif` — Synthesize doped solid-state structure variants.
-- `GET /api/materials/explore` — Query Materials Project entries.
-- `GET /api/aflow/explore` — Query AFLOW database structures.
-- `GET /api/oqmd/explore` — Query Open Quantum Materials Database.
-- `GET /api/jarvis/explore` — Query NIST JARVIS structures.
-- `GET /api/indianmatter/explore` — Query curated IndianMatter lithium database.
-
----
-
-## 🚀 Installation & Setup
+Docker is the fastest way to run IndianMatter on a fresh **Windows**, **macOS**, or **Linux** machine without manually managing Python 3.11 / C++ build tools / conflicting ML wheel versions.
 
 ### Prerequisites
-- **Operating System:** Ubuntu 22.04 LTS (recommended for GPU), Windows 11 / WSL2, or macOS.
-- **Python:** **Python 3.11.x (Strictly required)**. *Do NOT use 3.12 or 3.10.*
-- **Node.js:** Node.js 18.x or 20.x and `npm`.
-- **Database:** Local MongoDB instance running on `mongodb://localhost:27017/`.
-
----
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (with Docker Compose v2)
+- [Git](https://git-scm.com/)
+- A free [Materials Project API Key](https://next-gen.materialsproject.org/api) (`MP_API_KEY`) for live phase diagram / $E_{\text{hull}}$ lookups
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/SaiSubodh27/IndianMatter.git
-cd "Final_ validation"
+git clone https://github.com/khub-crystalparadigm/indianmatter.git
+cd indianmatter
 ```
 
----
-
-### Step 2: Model Weights Setup (Hugging Face Hub)
-
-All 29 pre-trained model weights, PyG checkpoints, and foundation potentials are hosted on the **[IndianMatter Hugging Face Model Hub](https://huggingface.co/SaiSubodh/indianmatter-models)** (781.8 MB total payload).
-
-| Model Category | Files on Hugging Face | Framework | Target Physical Property |
-|---|---|---|---|
-| **CrystalFormer** | `mp_e_form.ckpt`, `mp_bandgap.ckpt`, `mp_bulk_modulus.ckpt`, `mp_shear_modulus.ckpt`, `jarvis_*.ckpt` | PyTorch Lightning | Formation energy, Band gap, Bulk/Shear modulus, JARVIS benchmarks |
-| **CrystaLLM** | `crystallm/crystallm_v1_small/ckpt.pt` | PyTorch / nanoGPT | Autoregressive crystal structure (CIF) generation |
-| **IonCast Stack** | `v5_base_models.pkl`, `v5_mlp_models.pkl`, `v5_meta_model.pkl`, `v5_model2_A.pkl`, `v6_corrector_model.pkl` | Scikit-learn / LightGBM | Activation energy ($E_a$), Arrhenius prefactor ($\log_{10} A$), conductivity ($\sigma_i$) |
-| **CHGNet** | `chgnet_model.pt`, `chgnet_0.3.0_e29f68s314m37.pth.tar` | PyTorch / CHGNet | Universal potential energy, forces, atomic relaxation |
-| **M3GNet & MACE** | `m3gnet/model.json`, `m3gnet/model.pt`, `mace/2023-12-10-mace-128-L0_energy_epoch-249.model` | MatGL / MACE | PES potential calculations & relaxation |
-
-#### How Model Resolution Works:
-1. **Automatic Remote Stream & Cache (Default):**
-   The application code is connected directly to Hugging Face Hub. If local weights are missing when a prediction is invoked, the service automatically downloads and caches the required checkpoint into `property_prediction_models/`.
-2. **Offline Pre-Download (Recommended for GPU / Docker):**
-   Pre-download all checkpoints in a single batch before running offline or building container images:
-   ```bash
-   python scripts/download_models_from_hf.py
-   ```
-3. **Upload / Sync New Models to Hugging Face:**
-   To synchronize local fine-tuned checkpoints to the Hugging Face Hub:
-   ```bash
-   python scripts/push_to_huggingface.py --only-new
-   ```
-
----
-
-### Step 3: Backend Setup (Python 3.11)
-
-1. **Create and activate a virtual or Conda environment:**
-   ```bash
-   conda create -n materials_ai python=3.11 -y
-   conda activate materials_ai
-   ```
-
-2. **Install PyTorch with CUDA 12.1 (for GPU) or CPU:**
-   ```bash
-   # GPU (CUDA 12.1)
-   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
-
-   # CPU Only
-   pip install torch torchvision
-   ```
-
-3. **Install backend requirements:**
-   ```bash
-   cd backend
-   pip install -r requirements.txt
-   ```
-
-4. **Configure environment variables:**
-   ```bash
-   cp .env.example .env
-   # Edit .env and supply your MP_API_KEY and OAuth credentials
-   ```
-
-5. **Start the FastAPI backend server:**
-   ```bash
-   python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
-   ```
-   *The interactive Swagger documentation will be available at `http://localhost:8000/docs`.*
-
----
-
-### Step 4: Frontend Setup (Vite + React)
-
-1. **Install Node dependencies:**
-   ```bash
-   # From project root
-   npm install
-   ```
-
-2. **Configure frontend environment variables:**
-   ```bash
-   cp .env.example .env.local
-   # Ensure VITE_API_BASE_URL points to http://localhost:8000
-   ```
-
-3. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
-   *Open your browser and navigate to `http://localhost:5173`.*
-
----
-
-## 🔑 Environment Variables
-
-### Backend Configuration (`backend/.env`)
-| Variable | Required | Description | Example |
-|---|---|---|---|
-| `MP_API_KEY` | **Yes** | Materials Project API key for Phase Diagrams & $E_{\text{hull}}$ | `UVRcjuj5...` |
-| `SESSION_SECRET` | **Yes** | Random 64-character secret for cookie sessions | `super-secret-random-hash` |
-| `FRONTEND_URL` | No | Frontend origin URL for CORS | `http://localhost:5173` |
-| `GOOGLE_CLIENT_ID` | Optional | Google OAuth2 client ID for SSO | `xxxx.apps.googleusercontent.com` |
-| `GOOGLE_CLIENT_SECRET` | Optional | Google OAuth2 client secret | `GOCSPX-xxxx` |
-| `GITHUB_CLIENT_ID` | Optional | GitHub OAuth App client ID | `Iv1.xxxx` |
-| `GITHUB_CLIENT_SECRET` | Optional | GitHub OAuth App client secret | `xxxx` |
-
-### Frontend Configuration (`.env.local`)
-| Variable | Required | Description | Example |
-|---|---|---|---|
-| `VITE_API_BASE_URL` | **Yes** | Base endpoint of the FastAPI server | `http://localhost:8000` |
-| `VITE_SUPABASE_URL` | Optional | Supabase project URL for published papers | `https://xyz.supabase.co` |
-| `VITE_SUPABASE_ANON_KEY` | Optional | Supabase read-only anonymous key | `eyJhbGciOi...` |
-
----
-
-## 🖥️ Deployment & Hardware Targets
-
-| Environment | Target Spec | PyTorch Backend | Primary Engine |
-|---|---|---|---|
-| **Production GPU Cluster** | NVIDIA A100 (80GB) / Driver $\ge 525$ | PyTorch 2.2.0 + cu121 | Full CrystalFormer GNN checkpoint inference |
-| **High-End Workstation** | RTX 4090 / A6000 (CUDA 12.1) | PyTorch 2.2.0 + cu121 | Full CrystalFormer GNN + CHGNet relaxation |
-| **Local CPU Workstation** | 8+ Cores x86_64, 16GB+ RAM | PyTorch CPU / DirectML | CHGNet feature extractor & calibrated fallback |
-
-### Docker Build (NVIDIA Container Toolkit):
+### Step 2: Configure Environment Variables
 ```bash
-# Verify GPU availability
-nvidia-smi
+# Linux / macOS
+cp .env.example .env
 
-# Execute automated build and validation
-bash backend/CrystalFormer/setup_linux.sh
+# Windows PowerShell
+Copy-Item .env.example .env
+```
+Edit `.env` and set at least:
+- `MP_API_KEY=<your_materials_project_key>`
+- `SESSION_SECRET=<any_random_string>`
+- `N8N_ENCRYPTION_KEY=<32_char_hex_string>` (e.g. from `openssl rand -hex 16`)
+- `HF_TOKEN=<optional_token>` (not required for public pulls from `SaiSubodh/indianmatter-models`, recommended to avoid anonymous rate limits)
 
-# Run high-throughput prediction container
-bash run_linux.sh predict --batch-size 64
+### Step 3: Start the Core Stack (MongoDB, Inference Service, Backend Gateway, Frontend, n8n)
+```bash
+docker compose up -d --build
+```
+Check service health:
+```bash
+docker compose ps
+```
+
+### Step 4 (Optional): Build Version-Isolated Model Containers Directly from Hugging Face
+If you do not have local model weights and want the isolated model containers (`model-store`, `cif-generator`, `crystalformer`, `atomistic-surrogate`) populated automatically from Hugging Face:
+```bash
+# Linux / macOS
+FETCH_FROM_HF=true docker compose -f docker-compose.models.yml up -d --build
+
+# Windows PowerShell
+$env:FETCH_FROM_HF="true"; docker compose -f docker-compose.models.yml up -d --build
+```
+Or, if you already downloaded models locally via `python scripts/download_models_from_hf.py` or have local weights:
+```bash
+python scripts/stage_docker_models.py
+docker compose -f docker-compose.models.yml up -d --build
+```
+
+### Step 5: Access the Platform
+- **Web Application:** `http://localhost:5173`
+- **Backend API Docs (Swagger):** `http://localhost:8000/docs`
+- **Inference Service Docs:** `http://localhost:8001/docs`
+- **n8n Workflow UI:** `http://localhost:5678`
+
+---
+
+## 5. Bare-Metal Setup on Any New Device (Windows / macOS / Linux)
+
+Follow these steps to develop or run directly on host OS hardware (including **NVIDIA CUDA GPUs**, **Apple Silicon M1–M4**, or **CPU workstations**).
+
+### Prerequisites
+- **Python:** **Python 3.11.x** (Strictly recommended; avoids binary incompatibility with PyG / CatBoost / MatGL / CuPy on 3.12+).
+- **Node.js:** Node.js **18.x** or **20.x** with `npm`.
+- **MongoDB:** MongoDB Community Server 7.0+ running locally on `mongodb://localhost:27017/` (or MongoDB Atlas URI).
+- **Build Tools (Windows only):** Visual Studio C++ Build Tools if compiling `chgnet` / `spglib` extensions from source when wheels are unavailable.
+
+### Step 1: Clone Repository
+```bash
+git clone https://github.com/khub-crystalparadigm/indianmatter.git
+cd indianmatter
+```
+
+### Step 2: Create Python 3.11 Environment & Install PyTorch
+Using **Conda** (cross-platform) or **`venv`**:
+
+<details open>
+<summary><b>Option A: Conda (Recommended — Windows / macOS / Linux)</b></summary>
+
+```bash
+conda create -n indianmatter python=3.11 -y
+conda activate indianmatter
+```
+</details>
+
+<details>
+<summary><b>Option B: Standard venv</b></summary>
+
+```bash
+# Linux / macOS
+python3.11 -m venv .venv
+source .venv/bin/activate
+
+# Windows PowerShell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+</details>
+
+Install PyTorch for your device hardware:
+```bash
+# NVIDIA GPU (Linux / Windows with CUDA 12.1)
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+
+# macOS (Apple Silicon MPS / Intel) or CPU-only Linux / Windows
+pip install torch torchvision
+```
+
+### Step 3: Install Python Backend & Inference Dependencies
+```bash
+pip install --upgrade pip
+pip install -r backend/requirements.txt
+pip install huggingface_hub
+```
+*(Optional for minimal inference-only installs: use `pip install -r inference_service/requirements.txt` and `pip install -r backend/requirements_main.txt`.)*
+
+Install **CrystaLLM** (required only if generating novel CIFs via the CrystaLLM transformer):
+```bash
+pip install git+https://github.com/lantunes/CrystaLLM.git
+```
+
+### Step 4: Download Pre-Trained Models from Hugging Face Hub
+Download all 29 checkpoints (~781.8 MB) into `property_prediction_models/hf_weights/` in one shot:
+```bash
+python scripts/download_models_from_hf.py
+```
+*(You can skip this step if you prefer on-demand automatic downloading the first time a model endpoint is triggered.)*
+
+Verify environment, GPU, and model readiness:
+```bash
+python scripts/check_dependencies.py
+python scripts/check_gpu.py
+python scripts/check_models.py
+```
+
+### Step 5: Configure Environment Files
+1. **Backend (`backend/.env`):**
+   ```bash
+   # Linux / macOS
+   cp backend/.env.example backend/.env
+   # Windows PowerShell
+   Copy-Item backend\.env.example backend\.env
+   ```
+   Edit `backend/.env` and configure `MP_API_KEY`, `SESSION_SECRET`, `MONGO_URL` (defaults to `mongodb://localhost:27017/IndianMaterialsAI`), `INFERENCE_BASE_URL=http://127.0.0.1:8001`, and optional OAuth/HF keys.
+
+2. **Frontend (`frontend/.env.local`):**
+   ```bash
+   # Linux / macOS
+   cp frontend/.env.example frontend/.env.local
+   # Windows PowerShell
+   Copy-Item frontend\.env.example frontend\.env.local
+   ```
+   Ensure `VITE_API_BASE_URL=http://localhost:8000`.
+
+### Step 6: Seed MongoDB Databases (First-Time Setup on New Device)
+Ensure MongoDB is running locally, then populate the federated catalog (`Materials Project`, `OQMD`, `AFLOW`, `JARVIS`, `IndianMatter`):
+```bash
+python scripts/populate_all_databases_mongodb.py
+```
+
+### Step 7: Install Frontend Dependencies & Launch All 3 Services
+Open **three terminal windows** in the repository root (`indianmatter/`):
+
+**Terminal 1 — Standalone Inference Service (Port 8001):**
+```bash
+python -m uvicorn inference_service.main:app --host 0.0.0.0 --port 8001
+```
+
+**Terminal 2 — Main API Gateway (Port 8000):**
+```bash
+cd backend
+python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+**Terminal 3 — Frontend React App (Port 5173):**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open **`http://localhost:5173`** in your browser!
+
+---
+
+## 6. Complete Tech Stack
+
+### Frontend (`frontend/`)
+| Layer | Technology | Purpose |
+|---|---|---|
+| **Framework** | React 18 + TypeScript 5 | Component-driven scientific web interface |
+| **Build & Bundling** | Vite 4 | Fast HMR & production ESM bundle |
+| **Styling & Motion** | Tailwind CSS 3 + Framer Motion 12 | Restrained neutral design tokens & accessible animations |
+| **3D Crystallography** | Three.js + 3Dmol | Interactive WebGL unit-cell & polyhedral renderer |
+| **Auth & Data** | `@react-oauth/google`, `@supabase/supabase-js` | OAuth SSO + read-only literature database client |
+
+### Backend Gateway (`backend/`) & Inference Service (`inference_service/`)
+| Layer | Technology | Purpose |
+|---|---|---|
+| **Web / ASGI** | FastAPI + Uvicorn + Pydantic v2 + HTTPX | API gateway (:8000) & internal ML runtime (:8001) |
+| **Databases** | MongoDB (`pymongo`), PostgreSQL/SQLite (`SQLAlchemy`) | User profiles, calculation history, federated catalog |
+| **Deep Learning** | PyTorch, PyTorch Lightning, `torch-geometric` | Geometric transformers (`CrystalFormer`, `CrystaLLM`) |
+| **Atomistic ML** | `chgnet`, `matgl` (M3GNet), `mace-torch` (MACE-MP-0) | Interatomic potentials & float64 structure relaxation |
+| **Tabular Ensembles** | LightGBM, XGBoost, CatBoost, Scikit-Learn | `IonCast v5/v6` conductivity stack & `BFSY` surrogates |
+| **Crystallography** | `pymatgen`, `spglib`, `ase`, `matminer`, `mp-api`, `smact` | Symmetry, Magpie featurization, convex hull phase diagrams |
+
+---
+
+## 7. Project Directory Layout
+
+```text
+indianmatter/
+├── frontend/                              # React 18 + Vite + Three.js Web UI (Port 5173)
+│   ├── package.json                       # Frontend dependencies & Vite scripts
+│   ├── Dockerfile                         # Nginx production SPA image
+│   └── src/                               # Pages, components, periodic table, 3D viewer, API clients
+├── backend/                               # Main FastAPI Gateway (Port 8000)
+│   ├── main.py                            # App entry point, routers, lifespan health checks
+│   ├── model_paths.py                     # Resolves local / Docker / Hugging Face IonCast paths
+│   ├── model_service.py                   # IonCast v5/v6 loading & Magpie/CIF featurization
+│   ├── predict_ionic_conductivity.py      # Unified Arrhenius evaluation runner
+│   ├── api/calculator_router.py           # Unified prediction, batch job, & metric endpoints
+│   ├── core/inference_client.py           # Async/sync HTTPX client calling inference_service (:8001)
+│   └── routes/                            # Auth, user history, MP, OQMD, AFLOW, JARVIS, IndianMatter DB
+├── inference_service/                     # Standalone ML Runtime Service (Port 8001)
+│   ├── main.py                            # Uvicorn entry point & model warmup
+│   ├── model_manager.py                   # Singleton lifecycle manager (CrystalFormer, IonCast, Registry)
+│   ├── routers/                           # /health, /ready, and /internal/v1/* endpoints
+│   └── Dockerfile                         # Standalone inference image
+├── cif_generator/                         # Formula -> 3D CIF Synthesis & Relaxation Package
+│   ├── cif_pipeline/                      # Orchestrator, doping, symmetry, CrystaLLM & MACE relax
+│   │   └── config.py                      # Resolves CrystaLLM/MACE checkpoints & HF auto-download
+│   └── webapp.py                          # Mountable FastAPI/CIF endpoints
+├── property_prediction_models/            # Model Services, Adapters & Cached Weights
+│   ├── CrystalFormer/                     # Space-group transformer service + derived mechanics
+│   ├── prediction/                        # BFSY pipeline & EHull phase diagram service
+│   ├── prediction_models/                 # Unified ModelRegistry (CHGNet, M3GNet, MACE adapters)
+│   ├── Surrogative_models/                # Calibration & validation helpers
+│   └── hf_weights/                        # Auto-created local cache directory for Hugging Face weights
+├── docker/                                # Version-isolated model containers & model-store
+├── scripts/                               # CLI tools: HF download/upload, DB seeding, health checks
+├── docker-compose.yml                     # Full 5-service stack (mongo, inference, backend, frontend, n8n)
+├── docker-compose.models.yml              # Version-isolated containers (:8001, :8002, :8003, model-store)
+├── .env.example                           # Master environment template
+└── package.json                           # Root convenience wrapper for frontend scripts
 ```
 
 ---
 
-## 📜 Operational Standards & Contributor Guidelines
+## 8. Core Functional Modules
 
-> [!CAUTION]
-> **Strict compliance with these rules is mandatory to maintain physical validity and reproducibility:**
-
-1. **Python 3.11 Strict Versioning:**  
-   Always develop within Python 3.11. Do not use Python 3.12 (incompatible with CuPy and certain PyG compiled wheels) or Python 3.9/3.10.
-2. **Zero-Mock Policy:**  
-   Under no circumstances should static dummy numbers or randomized mocking be returned from calculation endpoints. If a physical parameter cannot be computed, return status `"warning"` or `"unavailable"` with explanatory notes.
-3. **Preserve Phase Diagram Cache:**  
-   Never delete or bypass the `mp_cache/` directory. It stores downloaded convex hull phase diagrams to avoid hitting Materials Project API rate limits.
-4. **Thermodynamic Grounding:**  
-   Always apply the standard criterion $E_{\text{hull}} \le 25\text{ meV/atom}$ ($0.025\text{ eV/atom}$) when classifying a crystal as `is_stable = True`.
-5. **Credential Safety:**  
-   Never commit private keys, `.env` files, or production credentials to the repository.
+1. **Unified Property Prediction (`/app/predict`):** Accepts either a chemical formula (auto-generating a CIF first via `cif_generator`) or a direct `.cif` file upload. Evaluates quantum, mechanical, thermodynamic, and transport descriptors with temperature-dependent Arrhenius extrapolation ($250\text{ K} - 1000\text{ K}$).
+2. **High-Throughput Batch Screening (`/app/batch`):** Queues multiple `.cif` structures or `.zip` archives into background workers, tracks real-time progress, and exports consolidated CSV/ZIP packages.
+3. **CIF Synthesis & Doping Studio (`/app/cif-gen`):** Builds crystal structures from stoichiometry and fractional dopant specifications with symmetry analysis and MACE relaxation.
+4. **3D Crystallographic Viewer (`/app/structures`):** Interactive 3D lattice and coordination visualization.
+5. **Federated Materials Explorer (`/app/materials`):** Element-filtered periodic table queries across Materials Project, AFLOW, OQMD, JARVIS, and IndianMatter DB.
+6. **Literature Explorer (`/app/literature` & `/research-papers`):** Search indexed solid-state electrolyte literature backed by Supabase.
 
 ---
 
-## 📬 Contact & Enquiries
+## 9. Physics-Informed Property Taxonomy
 
-For all research partnerships, platform enquiries, bug reports, custom functional setup, or collaboration requests:
-- **Official Enquiries Email:** [`indianmatter.team@gmail.com`](mailto:indianmatter.team@gmail.com)
-- **Lead Developer & Maintainer:** Sai Subodh ([@SaiSubodh27](https://github.com/SaiSubodh27))
-- **Issue Tracker:** [GitHub Issues](https://github.com/SaiSubodh27/Final_validation/issues)
+| Physical Class | Property | Engine | Mathematical Formulation / Notes |
+|---|---|---|---|
+| **Core Quantum** | Bulk Modulus ($K$) | CrystalFormer / CHGNet / M3GNet | $\log_{10} K \rightarrow \text{GPa}$ |
+| **Core Quantum** | Shear Modulus ($G$) | CrystalFormer / CHGNet / M3GNet | $\log_{10} G \rightarrow \text{GPa}$ |
+| **Core Quantum** | Formation Energy ($E_f$) | CrystalFormer / CHGNet | Ground-state enthalpy per atom ($\text{eV/atom}$) |
+| **Core Quantum** | Band Gap ($E_g$) | CrystalFormer / CHGNet | Electronic insulator target: $E_g > 2.5\text{ eV}$ |
+| **Derived Mechanics** | Young's Modulus ($E$) | Continuum Mechanics | $E = \frac{9KG}{3K + G}$ |
+| **Derived Mechanics** | Fracture Toughness ($K_{Ic}$) | Mazhnik-Oganov | $K_{Ic} = \alpha \cdot V_0^{1/6} \cdot G \cdot \sqrt{K/G}$ |
+| **Derived Mechanics** | Poisson's Ratio ($\nu$), Pugh Ratio ($K/G$) | Elasticity Tensor | $\nu = \frac{3K - 2G}{2(3K + G)}$ ($\nu > 0.26$, $K/G > 1.75$ ductile) |
+| **Derived Transport** | Electronic Conductivity ($\sigma_e$) | Intrinsic Arrhenius | $\sigma_e = \sigma_0 \exp(-E_g / 2k_B T)$ (target $< 10^{-10}\text{ S/cm}$) |
+| **Thermodynamics** | Energy Above Hull ($E_{\text{hull}}$) | `EHullService` + Pymatgen | Stable / synthesizable criterion: $E_{\text{hull}} \le 25\text{ meV/atom}$ |
+| **Fast-Ion Transport** | Ionic Conductivity ($\sigma_i$), Activation Energy ($E_a$) | IonCast v5/v6 Stack | $\sigma_i(T) = \frac{A}{T} \exp(-E_a / k_B T)$ |
 
 ---
 
-## 📄 License & Acknowledgments
+## 10. REST API Route Reference
 
-- **Lead Developer & Maintainer:** Sai Subodh ([@SaiSubodh27](https://github.com/SaiSubodh27))
-- **Scientific Foundations:** Built upon the [Materials Project](https://materialsproject.org/), [Pymatgen](https://pymatgen.org/), [CHGNet](https://github.com/CederGroupHub/chgnet), [MatGL](https://github.com/materialsvirtuallab/matgl), and the [CrystalFormer](https://github.com/omron-sinicx/crystalformer) research community.
-- **License:** MIT License. See [LICENSE](LICENSE) for details.
+### Health & Authentication
+- `GET /health` — Backend gateway health check (:8000) and Inference readiness (:8001/ready).
+- `POST /api/auth/register` & `POST /api/auth/login` — User registration and JWT auth.
+- `GET /api/auth/google/login` & `GET /api/auth/github/login` — OAuth2 login flows.
+- `GET /api/users/profile` & `POST /api/users/save-material` — User profile and saved materials.
+
+### Property Calculations & Inference
+- `POST /api/calculations/predict-properties` — Unified single-structure prediction (delegated to `inference_service` on `:8001`).
+- `POST /api/calculations/crystalformer/predict` — CrystalFormer + derived mechanics inference.
+- `POST /api/calculations/analyze-mechanical` / `analyze-electrical` / `analyze-thermal` — Specialized domain analyzers.
+- `POST /api/calculations/ionic-conductivity` — IonCast activation energy and Arrhenius conductivity.
+- `POST /api/calculations/batch-predict` / `status/{job_id}` / `results/{job_id}` / `download/{job_id}` — Async batch execution.
+
+### CIF Synthesis & Federated Databases
+- `POST /cif/api/generate` & `POST /cif/api/doped-cif` — Formula/dopant to CIF synthesis.
+- `GET /api/materials/explore` — Materials Project explorer.
+- `GET /api/aflow/explore`, `/api/oqmd/explore`, `/api/jarvis/explore`, `/api/indianmatter/explore` — Federated repository queries.
+- `GET /api/literature/...` — Literature search and metadata endpoints.
+
+---
+
+## 11. Environment Variables Reference
+
+| Variable | Scope | Required | Description |
+|---|---|---|---|
+| `HF_MODEL_REPO_ID` | Backend / Inference | No (default: `SaiSubodh/indianmatter-models`) | Hugging Face repository hosting all 29 checkpoints |
+| `HF_TOKEN` / `HUGGINGFACE_HUB_TOKEN` | Backend / Scripts | Optional | Hugging Face token (prevents Hub rate limits & needed for pushes) |
+| `MP_API_KEY` | Backend / Inference | Yes (for live $E_{\text{hull}}$ & MP) | Materials Project Next-Gen API key |
+| `MONGO_URL` | Backend | Yes | MongoDB connection string (e.g. `mongodb://localhost:27017/IndianMaterialsAI`) |
+| `INFERENCE_BASE_URL` | Backend | Yes | Standalone inference URL (`http://127.0.0.1:8001` locally, `http://inference:8001` in Docker) |
+| `INTERNAL_SERVICE_SECRET` | Backend / Inference | Yes | Shared `X-Internal-Service-Key` secret between `:8000` and `:8001` |
+| `SESSION_SECRET` | Backend | Yes | Random secret key for OAuth/session cookies |
+| `CRYSTALLM_CHECKPOINT_PATH` | CIF Generator | Optional | Override path to `crystallm_v1_small` directory |
+| `MACE_MODEL` / `MACE_DEVICE` | CIF Generator | Optional | Override path to MACE model file and device (`cpu` or `cuda`) |
+| `VITE_API_BASE_URL` | Frontend (`.env.local`) | Yes | FastAPI gateway URL (`http://localhost:8000`) |
+| `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` | Frontend (`.env.local`) | Optional | Public Supabase configuration for research papers |
+
+---
+
+## 12. Verification, Diagnostics & Troubleshooting
+
+### Endpoint Verification Suite
+Once both servers (`:8001` inference and `:8000` backend) are running:
+```bash
+python scripts/verify_all_endpoints.py
+```
+
+### Common Issues on New Devices
+- **CrystalFormer says "Native CUDA attention kernels unavailable":** This is expected on CPU-only machines, macOS, or Windows without compiled `torch_scatter` + `cupy`. The platform automatically falls back to the in-memory `CHGNet` neural predictor cleanly with zero crash. For full CUDA CrystalFormer kernels, use `docker-compose.models.yml`.
+- **CrystaLLM package import error during CIF generation:** Install the CrystaLLM Python package inside your environment via `pip install git+https://github.com/lantunes/CrystaLLM.git`.
+- **Sklearn unpickling warning across versions:** Keep Python `3.11.x` and packages from `backend/requirements.txt`. `backend/model_service.py` includes cross-version `_loss` module compatibility shims for Scikit-Learn pipelines.
+- **Materials Project rate limit / timeouts:** Ensure `MP_API_KEY` is valid in `.env`. Keep the `mp_cache/` folder intact to reuse local phase diagrams.
+- **Frontend `npm run dev` fails from repo root if dependencies weren't installed in `frontend/`:** Run `cd frontend && npm install` before running `npm run dev`.
+
+---
+
+## 13. Operational Standards & Contact
+
+- **Zero-Mock Policy:** Endpoints never return fabricated numbers; unavailable physical parameters return explicit status flags (`warning` / `unavailable`).
+- **Thermodynamic Stability Criterion:** $E_{\text{hull}} \le 25\text{ meV/atom}$ ($0.025\text{ eV/atom}$) marks `is_stable = True`.
+- **Lead Developer:** Sai Subodh
+- **Contact:** [`indianmatter.team@gmail.com`](mailto:indianmatter.team@gmail.com)
+- **Issues:** [https://github.com/khub-crystalparadigm/indianmatter/issues](https://github.com/khub-crystalparadigm/indianmatter/issues)
+- **License:** MIT License (see [LICENSE](LICENSE)).

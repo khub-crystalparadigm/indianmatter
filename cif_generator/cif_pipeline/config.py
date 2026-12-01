@@ -31,14 +31,36 @@ def get_mp_api_key() -> str:
 
 def get_mace_model() -> str:
     env_val = os.getenv("MACE_MODEL", "")
-    if env_val:
+    if env_val and (Path(env_val).exists() or env_val in {"small", "medium", "large"}):
         return env_val
     for candidate in [
         Path("/models/mace/20231203mace128L1_epoch199model"),
         _repo_root / "property_prediction_models" / "final_models" / "mace_weights" / "20231203mace128L1_epoch199model",
+        _repo_root / "property_prediction_models" / "mace" / "20231203mace128L1_epoch199model",
+        _repo_root / "property_prediction_models" / "hf_weights" / "mace" / "20231203mace128L1_epoch199model",
     ]:
         if candidate.exists():
             return str(candidate)
+
+    # Fallback: Auto-download MACE-MP-0 Medium checkpoint from Hugging Face Hub
+    try:
+        from huggingface_hub import hf_hub_download
+        hf_repo = os.getenv("HF_MODEL_REPO_ID", "SaiSubodh/indianmatter-models")
+        hf_token = os.getenv("HF_TOKEN") or os.getenv("HUGGINGFACE_HUB_TOKEN") or None
+        local_models_root = _repo_root / "property_prediction_models"
+        dest = local_models_root / "mace" / "20231203mace128L1_epoch199model"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        hf_hub_download(
+            repo_id=hf_repo,
+            filename="mace/20231203mace128L1_epoch199model",
+            local_dir=str(local_models_root),
+            token=hf_token,
+        )
+        if dest.exists():
+            return str(dest)
+    except Exception:
+        pass
+
     return "medium"
 
 
@@ -48,11 +70,13 @@ def get_mace_device() -> str:
 
 def get_crystallm_checkpoint() -> str:
     env_val = os.getenv("CRYSTALLM_CHECKPOINT_PATH", "")
-    if env_val:
+    if env_val and Path(env_val).exists():
         return env_val
     for candidate in [
         Path("/models/crystallm/crystallm_v1_small"),
         _repo_root / "property_prediction_models" / "crystallm_weights" / "crystallm_v1_small",
+        _repo_root / "property_prediction_models" / "crystallm" / "crystallm_v1_small",
+        _repo_root / "property_prediction_models" / "hf_weights" / "crystallm" / "crystallm_v1_small",
     ]:
         if (candidate / "ckpt.pt").exists():
             return str(candidate)
@@ -61,12 +85,15 @@ def get_crystallm_checkpoint() -> str:
     try:
         from huggingface_hub import hf_hub_download
         hf_repo = os.getenv("HF_MODEL_REPO_ID", "SaiSubodh/indianmatter-models")
-        dest = _repo_root / "property_prediction_models" / "crystallm_weights" / "crystallm_v1_small"
+        hf_token = os.getenv("HF_TOKEN") or os.getenv("HUGGINGFACE_HUB_TOKEN") or None
+        local_models_root = _repo_root / "property_prediction_models"
+        dest = local_models_root / "crystallm" / "crystallm_v1_small"
         dest.mkdir(parents=True, exist_ok=True)
         hf_hub_download(
             repo_id=hf_repo,
             filename="crystallm/crystallm_v1_small/ckpt.pt",
-            local_dir=str(_repo_root / "property_prediction_models"),
+            local_dir=str(local_models_root),
+            token=hf_token,
         )
         if (dest / "ckpt.pt").exists():
             return str(dest)

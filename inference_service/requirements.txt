@@ -24,3 +24,4 @@ catboost>=1.2.0
 torch>=2.2.0
 chgnet>=0.3.0
 mp-api>=0.40.0
+huggingface_hub>=0.24.0
